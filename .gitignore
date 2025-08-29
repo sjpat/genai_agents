@@ -17,3 +17,6 @@ uv.lock
 
 # Tmp files
 tmp/
+
+.DS_Store
+.python-version
