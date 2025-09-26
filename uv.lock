@@ -182,11 +182,14 @@ dependencies = [
     { name = "bitsandbytes", version = "0.47.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'darwin'" },
     { name = "flask" },
     { name = "gunicorn" },
+    { name = "nba-api" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "pip" },
+    { name = "polars" },
     { name = "python-dotenv" },
     { name = "safetensors" },
+    { name = "sbrscrape" },
     { name = "transformers" },
     { name = "werkzeug" },
 ]
@@ -197,11 +200,14 @@ requires-dist = [
     { name = "bitsandbytes", specifier = ">=0.42.0" },
     { name = "flask", specifier = "==3.0.3" },
     { name = "gunicorn", specifier = "==22.0.0" },
+    { name = "nba-api", specifier = "==1.10.0" },
     { name = "numpy", specifier = ">=2.3.2" },
     { name = "pandas", specifier = ">=2.3.2" },
     { name = "pip", specifier = ">=25.2" },
+    { name = "polars", specifier = ">=1.33.1" },
     { name = "python-dotenv", specifier = ">=1.1.1" },
     { name = "safetensors", specifier = ">=0.6.2" },
+    { name = "sbrscrape", specifier = ">=0.0.10" },
     { name = "transformers", specifier = ">=4.55.3" },
     { name = "werkzeug", specifier = "==3.0.6" },
 ]
@@ -327,6 +333,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/e0/47/dd32fa426cc72114383ac549964eecb20ecfd886d1e5ccf5340b55b02f57/mpmath-1.3.0.tar.gz", hash = "sha256:7a28eb2a9774d00c7bc92411c19a89209d5da7c4c9a9e227be8330a23a25b91f", size = 508106, upload-time = "2023-03-07T16:47:11.061Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl", hash = "sha256:a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c", size = 536198, upload-time = "2023-03-07T16:47:09.197Z" },
+]
+
+[[package]]
+name = "nba-api"
+version = "1.10.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ac/85/6a84317ccf67d3a409cbc9e8f23e0a9deaad1203e42c7021f23cba6a728e/nba_api-1.10.0.tar.gz", hash = "sha256:b73d87aee0a453e7d9140117f72e45597c8c431b23426237421d7eba645a8a64", size = 153889, upload-time = "2025-06-02T13:42:43.303Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f1/4d/e86230926a8bdad841faf300eaca94a64fb9b47d0b3e7f0f33a5497273d8/nba_api-1.10.0-py3-none-any.whl", hash = "sha256:a95d41728f29f2a964926e39b25acaf6b50ece915bbb786de0be85fca1dadcc3", size = 285302, upload-time = "2025-06-02T13:42:41.783Z" },
 ]
 
 [[package]]
@@ -580,6 +600,20 @@ wheels = [
 ]
 
 [[package]]
+name = "polars"
+version = "1.33.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/85/da/8246f1d69d7e49f96f0c5529057a19af1536621748ef214bbd4112c83b8e/polars-1.33.1.tar.gz", hash = "sha256:fa3fdc34eab52a71498264d6ff9b0aa6955eb4b0ae8add5d3cb43e4b84644007", size = 4822485, upload-time = "2025-09-09T08:37:49.062Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/19/79/c51e7e1d707d8359bcb76e543a8315b7ae14069ecf5e75262a0ecb32e044/polars-1.33.1-cp39-abi3-macosx_10_12_x86_64.whl", hash = "sha256:3881c444b0f14778ba94232f077a709d435977879c1b7d7bd566b55bd1830bb5", size = 39132875, upload-time = "2025-09-09T08:36:38.609Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/15/1094099a1b9cb4fbff58cd8ed3af8964f4d22a5b682ea0b7bb72bf4bc3d9/polars-1.33.1-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:29200b89c9a461e6f06fc1660bc9c848407640ee30fe0e5ef4947cfd49d55337", size = 35638783, upload-time = "2025-09-09T08:36:43.748Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/b9/9ac769e4d8e8f22b0f2e974914a63dd14dec1340cd23093de40f0d67d73b/polars-1.33.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:444940646e76342abaa47f126c70e3e40b56e8e02a9e89e5c5d1c24b086db58a", size = 39742297, upload-time = "2025-09-09T08:36:47.132Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/26/4c5da9f42fa067b2302fe62bcbf91faac5506c6513d910fae9548fc78d65/polars-1.33.1-cp39-abi3-manylinux_2_24_aarch64.whl", hash = "sha256:094a37d06789286649f654f229ec4efb9376630645ba8963b70cb9c0b008b3e1", size = 36684940, upload-time = "2025-09-09T08:36:50.561Z" },
+    { url = "https://files.pythonhosted.org/packages/06/a6/dc535da476c93b2efac619e04ab81081e004e4b4553352cd10e0d33a015d/polars-1.33.1-cp39-abi3-win_amd64.whl", hash = "sha256:c9781c704432a2276a185ee25898aa427f39a904fbe8fde4ae779596cdbd7a9e", size = 39456676, upload-time = "2025-09-09T08:36:54.612Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/4e/a4300d52dd81b58130ccadf3873f11b3c6de54836ad4a8f32bac2bd2ba17/polars-1.33.1-cp39-abi3-win_arm64.whl", hash = "sha256:c3cfddb3b78eae01a218222bdba8048529fef7e14889a71e33a5198644427642", size = 35445171, upload-time = "2025-09-09T08:36:58.043Z" },
+]
+
+[[package]]
 name = "pycodestyle"
 version = "2.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -729,6 +763,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ad/fe/cad1d9762868c7c5dc70c8620074df28ebb1a8e4c17d4c0cb031889c457e/safetensors-0.6.2-cp38-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:d944cea65fad0ead848b6ec2c37cc0b197194bec228f8020054742190e9312ac", size = 655957, upload-time = "2025-08-08T13:13:57.029Z" },
     { url = "https://files.pythonhosted.org/packages/59/a7/e2158e17bbe57d104f0abbd95dff60dda916cf277c9f9663b4bf9bad8b6e/safetensors-0.6.2-cp38-abi3-win32.whl", hash = "sha256:cab75ca7c064d3911411461151cb69380c9225798a20e712b102edda2542ddb1", size = 308926, upload-time = "2025-08-08T13:14:01.095Z" },
     { url = "https://files.pythonhosted.org/packages/2c/c3/c0be1135726618dc1e28d181b8c442403d8dbb9e273fd791de2d4384bcdd/safetensors-0.6.2-cp38-abi3-win_amd64.whl", hash = "sha256:c7b214870df923cbc1593c3faee16bec59ea462758699bd3fee399d00aac072c", size = 320192, upload-time = "2025-08-08T13:13:59.467Z" },
+]
+
+[[package]]
+name = "sbrscrape"
+version = "0.0.10"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/13/20/b11ec747d6f8963f188c3aa23714bbe1609c205ad26e6a2bf6b1fa995904/sbrscrape-0.0.10.tar.gz", hash = "sha256:6c18384dc955f4814b291991dcab8aeaa326e9a357394b17435b99c0f09ba88d", size = 3760, upload-time = "2023-11-17T16:37:46.08Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/88/d0/baab387bbb4d16e2175777574cc9f6461d1601ea37275dbadc331d90e80f/sbrscrape-0.0.10-py3-none-any.whl", hash = "sha256:200a61dd1321e4c2d33b21e1a6c4fbfbcdb57e6c8a10f256975cf5f726bcda07", size = 3940, upload-time = "2023-11-17T16:37:44.788Z" },
 ]
 
 [[package]]
