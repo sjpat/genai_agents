@@ -15,8 +15,8 @@ if not access_token:
 
 def invoke_model(prompt):
 
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, token=access_token)
-    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, token=access_token)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, cache_dir="./tmp/models", token=access_token)
+    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, cache_dir="./tmp/tokenizer", token=access_token)
     messages = [
         {"role": "user", "content": prompt},
     ]
