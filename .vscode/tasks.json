@@ -1,0 +1,14 @@
+// {
+//     "version": "2.0.0", 
+//     "presentation": { "echo": false },
+//     "tasks": [
+//         { 
+//             "label": "First", 
+//             "type": "shell", 
+//             "runOptions": 
+//                 { 
+//                     "runOn": "folderOpen" 
+//                 } 
+//         }
+//     ]   
+// }
