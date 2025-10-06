@@ -1,4 +1,8 @@
 import os
+teams_con = "sqlite:////Users/shyamal/Documents/Workspace/genai_agents/src/data/teams.sqlite"
+odds_con = "sqlite:////Users/shyamal/Documents/Workspace/genai_agents/src/data/odds.sqlite"
+con = "sqlite:////Users/shyamal/Documents/Workspace/genai_agents/src/data/dataset.sqlite"
+
 # import sqlite3
 import numpy as np
 # import pandas as pd
@@ -11,7 +15,7 @@ from util.Dictionaries import team_index_07, team_index_08, team_index_12, team_
 
 # season_array = ["2007-08", "2008-09", "2009-10", "2010-11", "2011-12", "2012-13", "2013-14", "2014-15", "2015-16",
 #                 "2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23"]
-season_array = ["2012-13", "2013-14", "2014-15", "2015-16", "2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25"]
+season_array = ["2024-25"]
 
 df = pl.DataFrame
 scores = []
@@ -21,21 +25,20 @@ OU_Cover = []
 games = []
 days_rest_away = []
 days_rest_home = []
-# teams_con = sqlite3.connect("../../Data/teams.sqlite")
-# odds_con = sqlite3.connect("../../Data/odds.sqlite")
-teams_con = "sqlite:///./src/data/teams.sqlite"
-odds_con = "sqlite:///./src/data/odds.sqlite"
+
+teams_con = "sqlite:////Users/shyamal/Documents/Workspace/genai_agents/src/data/teams.sqlite"
+odds_con = "sqlite:////Users/shyamal/Documents/Workspace/genai_agents/src/data/odds.sqlite"
 
 for season in tqdm(season_array):
     odds_df = pl.read_database_uri(f"select * from \"odds_{season}\"", odds_con)
     team_table_str = "teams_{}-{}-" + season
     year_count = 0
 
-    for row in odds_df.itertuples():
-        home_team = row[3]
-        away_team = row[4]
+    for row in odds_df.iter_rows():
+        home_team = row[2]
+        away_team = row[3]
 
-        date = row[2]
+        date = row[1]
         date_array = date.split('-')
         if not date_array or len(date_array) < 2:
             continue
@@ -57,52 +60,57 @@ for season in tqdm(season_array):
                 continue
 
         team_df = pl.read_database_uri(f"select * from \"teams_{year}-{month}-{day}\"", teams_con)
-        if len(team_df.index) == 30:
-            scores.append(row[9])
-            OU.append(row[5])
-            days_rest_home.append(row[11])
-            days_rest_away.append(row[12])
-            if row[10] > 0:
+        if team_df.height == 30:
+            scores.append(row[8])
+            OU.append(row[4])
+            days_rest_home.append(row[10])
+            days_rest_away.append(row[11])
+            
+            if row[9] > 0:
                 win_margin.append(1)
             else:
                 win_margin.append(0)
 
-            if row[9] < row[5]:
+            if row[8] < row[4]:
                 OU_Cover.append(0)
-            elif row[9] > row[5]:
+            elif row[8] > row[4]:
                 OU_Cover.append(1)
-            elif row[9] == row[5]:
+            elif row[8] == row[4]:
                 OU_Cover.append(2)
 
+            # Select the home and away team rows as single-row DataFrames
             if season == '2007-08':
-                home_team_series = team_df.iloc[team_index_07.get(home_team)]
-                away_team_series = team_df.iloc[team_index_07.get(away_team)]
-            elif season == '2008-09' or season == "2009-10" or season == "2010-11" or season == "2011-12":
-                home_team_series = team_df.iloc[team_index_08.get(home_team)]
-                away_team_series = team_df.iloc[team_index_08.get(away_team)]
+                home_team_df = team_df[team_index_07.get(home_team)]
+                away_team_df = team_df[team_index_07.get(away_team)]
+            elif season in ['2008-09', "2009-10", "2010-11", "2011-12"]:
+                home_team_df = team_df[team_index_08.get(home_team)]
+                away_team_df = team_df[team_index_08.get(away_team)]
             elif season == "2012-13":
-                home_team_series = team_df.iloc[team_index_12.get(home_team)]
-                away_team_series = team_df.iloc[team_index_12.get(away_team)]
+                home_team_df = team_df[team_index_12.get(home_team)]
+                away_team_df = team_df[team_index_12.get(away_team)]
             elif season == '2013-14':
-                home_team_series = team_df.iloc[team_index_13.get(home_team)]
-                away_team_series = team_df.iloc[team_index_13.get(away_team)]
-            elif season == '2022-23' or season == '2023-24' or season == '2024-25':
-                home_team_series = team_df.iloc[team_index_current.get(home_team)]
-                away_team_series = team_df.iloc[team_index_current.get(away_team)]
+                home_team_df = team_df[team_index_13.get(home_team)]
+                away_team_df = team_df[team_index_13.get(away_team)]
+            elif season in ['2022-23', '2023-24', '2024-25']:
+                home_team_df = team_df[team_index_current.get(home_team)]
+                away_team_df = team_df[team_index_current.get(away_team)]
             else:
                 try:
-                    home_team_series = team_df.iloc[team_index_14.get(home_team)]
-                    away_team_series = team_df.iloc[team_index_14.get(away_team)]
+                    home_team_df = team_df[team_index_14.get(home_team)]
+                    away_team_df = team_df[team_index_14.get(away_team)]
                 except Exception as e:
                     print(home_team)
                     raise e
-            game = pd.concat([home_team_series, away_team_series.rename(
-                index={col:f"{col}.1" for col in team_df.columns.values}
-            )])
+                    
+            # Rename columns for the away team
+            away_team_renamed_df = away_team_df.rename({col: f"{col}.1" for col in away_team_df.columns})
+            
+            # Horizontally concatenate the home and renamed away team DataFrames
+            game = pl.concat([home_team_df, away_team_renamed_df], how="horizontal")
             games.append(game)
-odds_con.close()
-teams_con.close()
-season = pd.concat(games, ignore_index=True, axis=1)
+# odds_con.close()
+# teams_con.close()
+season = pl.concat(games, how="vertical")
 season = season.T
 frame = season.drop(columns=['TEAM_ID', 'CFID', 'CFPARAMS', 'Unnamed: 0', 'Unnamed: 0.1', 'CFPARAMS.1', 'TEAM_ID.1', 'CFID.1'])
 frame['Score'] = np.asarray(scores)
@@ -116,6 +124,9 @@ for field in frame.columns.values:
     if 'TEAM_' in field  or 'Date' in field or field not in frame:
         continue
     frame[field] = frame[field].astype(float)
-con = sqlite3.connect("../../Data/dataset.sqlite")
-frame.to_sql("dataset_2012-23", con, if_exists="replace")
-con.close()
+# con = sqlite3.connect("../../Data/dataset.sqlite")
+# frame.to_sql("dataset_2012-23", con, if_exists="replace")
+# con.close()
+
+con = "sqlite:////Users/shyamal/Documents/Workspace/genai_agents/src/data/dataset.sqlite"
+frame.write_database("dataset_2012-23", con, if_table_exists="replace")
