@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/44567c5eb7404bae95b0158a5ac1312b/artifacts
+end_time: 1759892633184
+entry_point_name: ''
+experiment_id: '789586494134598801'
+lifecycle_stage: active
+run_id: 44567c5eb7404bae95b0158a5ac1312b
+run_name: redolent-panda-389
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759892426638
+status: 3
+tags: []
+user_id: shyamal

@@ -5,21 +5,6 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "autopep8>=2.3.2",
-    "bitsandbytes>=0.42.0",
-    "flask==3.0.3",
-    "gunicorn==22.0.0",
-    "numpy>=2.3.2",
-    "pandas>=2.3.2",
-    "pip>=25.2",
-    "python-dotenv>=1.1.1",
-    "safetensors>=0.6.2",
-    "transformers>=4.55.3",
-    "werkzeug==3.0.6",
+    "connectorx>=0.4.4",
+    "polars>=1.33.1",
 ]
-
-[tool.uv]
-required-environments = ["sys_platform == 'darwin'"]
-
-[tool.setuptools]
-packages = ["generate", "agents"]

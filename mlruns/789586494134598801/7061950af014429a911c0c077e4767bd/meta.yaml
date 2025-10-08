@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/7061950af014429a911c0c077e4767bd/artifacts
+end_time: 1759936246788
+entry_point_name: ''
+experiment_id: '789586494134598801'
+lifecycle_stage: active
+run_id: 7061950af014429a911c0c077e4767bd
+run_name: peaceful-koi-758
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759935665237
+status: 3
+tags: []
+user_id: shyamal

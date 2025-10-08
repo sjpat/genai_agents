@@ -1,0 +1,10 @@
+artifact_location: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/models/m-dd43ce99e8be48289b95ab6f86b84705/artifacts
+creation_timestamp: 1759892420727
+experiment_id: '789586494134598801'
+last_updated_timestamp: 1759892426618
+model_id: m-dd43ce99e8be48289b95ab6f86b84705
+model_type: null
+name: model
+source_run_id: 1492a2428ed14fcca1c99746bcf8e824
+status: 2
+status_message: null
