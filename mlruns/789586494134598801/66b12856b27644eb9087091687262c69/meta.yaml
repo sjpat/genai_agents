@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/66b12856b27644eb9087091687262c69/artifacts
+end_time: 1759891647568
+entry_point_name: ''
+experiment_id: '789586494134598801'
+lifecycle_stage: active
+run_id: 66b12856b27644eb9087091687262c69
+run_name: hyperparameter-sweep
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759891443221
+status: 4
+tags: []
+user_id: shyamal

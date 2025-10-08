@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/b5fb0ba5c1bf4cfa998d0dc912569613/artifacts
+end_time: 1759934853807
+entry_point_name: ''
+experiment_id: '789586494134598801'
+lifecycle_stage: active
+run_id: b5fb0ba5c1bf4cfa998d0dc912569613
+run_name: zealous-newt-211
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759934653933
+status: 3
+tags: []
+user_id: shyamal
