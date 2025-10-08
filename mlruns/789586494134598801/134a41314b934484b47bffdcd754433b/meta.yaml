@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/134a41314b934484b47bffdcd754433b/artifacts
+end_time: 1759925077820
+entry_point_name: ''
+experiment_id: '789586494134598801'
+lifecycle_stage: active
+run_id: 134a41314b934484b47bffdcd754433b
+run_name: agreeable-stag-592
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759920173176
+status: 3
+tags: []
+user_id: shyamal

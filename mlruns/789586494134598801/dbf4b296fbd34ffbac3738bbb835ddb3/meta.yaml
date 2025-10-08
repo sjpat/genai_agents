@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/dbf4b296fbd34ffbac3738bbb835ddb3/artifacts
+end_time: 1759936248325
+entry_point_name: ''
+experiment_id: '789586494134598801'
+lifecycle_stage: active
+run_id: dbf4b296fbd34ffbac3738bbb835ddb3
+run_name: bouncy-stork-904
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759936246804
+status: 4
+tags: []
+user_id: shyamal

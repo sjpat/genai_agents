@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/455a32bd76734b1197426b1ac911b56d/artifacts
+end_time: 1759920173146
+entry_point_name: ''
+experiment_id: '789586494134598801'
+lifecycle_stage: active
+run_id: 455a32bd76734b1197426b1ac911b56d
+run_name: popular-sponge-71
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759908601411
+status: 3
+tags: []
+user_id: shyamal

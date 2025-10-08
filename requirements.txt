@@ -1,3 +1,5 @@
 mlflow
 xgboost
 hyperopt
+polars
+setuptools
