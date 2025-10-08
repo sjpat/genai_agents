@@ -1,0 +1,22 @@
+artifact_path: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/models/m-7c8cf4bae83c4918b9982eae8b8a10f5/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.11
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.2
+mlflow_version: 3.4.0
+model_id: m-7c8cf4bae83c4918b9982eae8b8a10f5
+model_size_bytes: 1331885
+model_uuid: m-7c8cf4bae83c4918b9982eae8b8a10f5
+prompts: null
+run_id: 1e02a363f8724d2087a2b38e688f4f84
+utc_time_created: '2025-10-08 02:53:33.338091'

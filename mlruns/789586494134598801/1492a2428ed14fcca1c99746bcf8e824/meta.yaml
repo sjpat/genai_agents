@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/1492a2428ed14fcca1c99746bcf8e824/artifacts
+end_time: 1759892426623
+entry_point_name: ''
+experiment_id: '789586494134598801'
+lifecycle_stage: active
+run_id: 1492a2428ed14fcca1c99746bcf8e824
+run_name: suave-crane-152
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759892218517
+status: 3
+tags: []
+user_id: shyamal

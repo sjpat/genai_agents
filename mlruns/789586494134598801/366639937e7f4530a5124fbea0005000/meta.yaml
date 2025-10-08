@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/366639937e7f4530a5124fbea0005000/artifacts
+end_time: 1759908601396
+entry_point_name: ''
+experiment_id: '789586494134598801'
+lifecycle_stage: active
+run_id: 366639937e7f4530a5124fbea0005000
+run_name: peaceful-rat-85
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759907464785
+status: 3
+tags: []
+user_id: shyamal

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/shyamal/Documents/Workspace/genai_agents/notebooks/mlruns/789586494134598801/99e715e166754dfe861ebf1cfba53e56/artifacts
+end_time: 1759935665224
+entry_point_name: ''
+experiment_id: '789586494134598801'
+lifecycle_stage: active
+run_id: 99e715e166754dfe861ebf1cfba53e56
+run_name: zealous-stork-879
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1759935459117
+status: 3
+tags: []
+user_id: shyamal
