@@ -2,13 +2,23 @@ from datetime import datetime
 import re
 import time
 import polars as pl
-from nba_api.stats.endpoints import LeagueDashTeamStats, LeagueGameFinder, BoxScoreTraditionalV2, PlayerDashboardByYearOverYear
+import requests
+
+from nba_api.stats.endpoints import (
+    LeagueDashTeamStats, 
+    LeagueGameFinder, 
+    BoxScoreTraditionalV2, 
+    PlayerDashboardByYearOverYear,
+    ScheduleLeagueV2
+)
+
 import json 
-from utils import retry
+from util.utils import retry
+from util.Dictionaries import team_index_current
 
 @retry
 def get_api_data(season: str, date_from: str):
-    team_stats = LeagueDashTeamStats(season=season, date_from_nullable=date_from, date_to_nullable=date_from)
+    team_stats = LeagueDashTeamStats(season=season, date_from_nullable=date_from, date_to_nullable=date_from, season_type_all_star="Regular Season")
     time.sleep(27)
     try:
         response = team_stats.get_response()
@@ -76,6 +86,96 @@ def get_player_plus_minus(player_id: str, season: str):
         data = resultSets[0].get("rowSet", {})
         df = pl.DataFrame(data, schema=columns, orient="row")
         return df 
+    except Exception as e:
+        print(f"Failed to retrieve data: {e}")
+        return pl.DataFrame({})
+
+# @retry
+# def get_team_ratings(season: str, starters):
+
+def create_todays_games(input_list):
+    games = []
+    for game in input_list:
+        home = game.get('h')
+        away = game.get('v')
+        home_team = home.get('tc') + ' ' + home.get('tn')
+        away_team = away.get('tc') + ' ' + away.get('tn')
+        games.append([home_team, away_team])
+    return games
+
+
+def create_todays_games_from_odds(input_dict):
+    games = []
+    for game in input_dict.keys():
+        home_team, away_team = game.split(":")
+        if home_team not in team_index_current or away_team not in team_index_current:
+            continue
+        games.append([home_team, away_team])
+    return games
+
+def get_todays_games_json(url):
+    games_header = {
+        'user-agent': 'Mozilla/5.0 (Windows NT 6.2; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) '
+                    'Chrome/57.0.2987.133 Safari/537.36',
+        'Dnt': '1',
+        'Accept-Encoding': 'gzip, deflate, sdch',
+        'Accept-Language': 'en',
+        'origin': 'http://stats.nba.com',
+        'Referer': 'https://github.com'
+    }
+
+    raw_data = requests.get(url, headers=games_header)
+    json = raw_data.json()
+    return json.get('gs').get('g')
+
+@retry
+def get_season_schedule(season: str):
+    try:
+        response = ScheduleLeagueV2(season=season)
+        response_json = response.get_json()
+        results = json.loads(response_json)
+
+        league_schedule = results["leagueSchedule"]
+        game_dates = league_schedule["gameDates"]
+
+        games = []
+        for game in game_dates:
+            game_date = game["gameDate"]
+            games_list = game["games"]
+            for g in games_list:
+                games.append(g)
+
+        schedule = pl.DataFrame(games)
+
+        # Update columns to readable team names
+        schedule = schedule.with_columns(
+            pl.col("homeTeam").map_elements(lambda x: x["teamCity"] + " " + x["teamName"])
+        )
+
+        schedule = schedule.with_columns(
+            pl.col("awayTeam").map_elements(lambda x: x["teamCity"] + " " + x["teamName"])
+        )
+
+        # Convert datetime strings to datetime objects
+        schedule = schedule.with_columns(
+            pl.col("gameDateEst").str.strptime(pl.Datetime, format="%Y-%m-%dT%H:%M:%SZ")
+        )
+        return schedule["gameDateEst", "arenaName", "homeTeam", "awayTeam"]
+    except Exception as e:
+        print(f"Failed to retrieve schedule: {e}")
+        return pl.DataFrame({})
+
+@retry 
+def get_latest_season_data(season: str):
+    try:
+        results = LeagueDashTeamStats(season=season, season_type_all_star="Regular Season", date_from_nullable="10/21/2025")
+        response = results.get_json()
+        results = json.loads(response)
+        resultSets = results.get("resultSets", {})
+        columns = resultSets[0].get("headers", {})
+        data = resultSets[0].get("rowSet", {})
+        df = pl.DataFrame(data, schema=columns, orient="row")
+        return df
     except Exception as e:
         print(f"Failed to retrieve data: {e}")
         return pl.DataFrame({})

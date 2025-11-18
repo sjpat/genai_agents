@@ -5,9 +5,12 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "colorama>=0.4.6",
     "connectorx>=0.4.4",
     "httpx>=0.28.1",
     "mcp[cli]>=1.16.0",
     "mlflow>=3.4.0",
+    "nba-api>=1.10.2",
     "polars>=1.33.1",
+    "sbrscrape>=0.0.10",
 ]

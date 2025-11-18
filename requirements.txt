@@ -3,3 +3,5 @@ xgboost
 hyperopt
 polars
 setuptools
+nba_api
+sbrscrape
