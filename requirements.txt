@@ -5,3 +5,4 @@ polars
 setuptools
 nba_api
 sbrscrape
+mcp

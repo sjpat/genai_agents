@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "balldontlie-api": {
+      "url": "https://mcp.balldontlie.io/mcp",
+      "transport": "http",
+      "headers": {
+        "Authorization": "<YOUR_BALLDONTLIE_API_KEY>"
+      }
+    },
+    "prediction-server": {
+      "command": "./.venv/bin/python3.11",
+      "args": [
+        "mcp_server/prediction_server.py",
+        ]
+    }
+  }
+}
