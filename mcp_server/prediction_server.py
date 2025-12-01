@@ -116,7 +116,7 @@ async def predict_over_under(input_data: List[Dict[str, Any]]) -> Dict[str, Any]
     # 3. Create Dummy Variables (One-Hot Encoding)
     # WARNING: This is risky in production. If the input single row is missing a category 
     # that the model saw during training, the feature shape will mismatch.
-    # Ideally, handle this within an sklearn Pipeline or MLflow signature.
+    # TODO: sklearn Pipeline or MLflow signature.
     X = df_transformed.to_dummies()
 
     # 4. Align Columns with Model
@@ -139,6 +139,7 @@ async def predict_over_under(input_data: List[Dict[str, Any]]) -> Dict[str, Any]
     predictions = model.predict(X_numpy)
     readable_labels = ["Over" if p == 1 else "Under" for p in predictions]
     
+    # TODO: Add probabilities and confidence to output
     # 6. Get Probabilities (Safely)
     # confidence_scores = []
     
