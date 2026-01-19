@@ -1,34 +1,34 @@
-from typing import Dict, List, TypedDict, Annotated, Sequence, Any, Optional, Literal, Union
-import json 
-from langchain_core.messages import AIMessage, BaseMessage
-from langgraph.graph import StateGraph, END
-from generate.invoke_model import invoke_model
+from typing import Dict, any
 
-# Define the state type
-class SimpleState(TypedDict):
-    messages: List[BaseMessage]  # The conversation history
-    next: str  # Where to go next in the graph
-# Define a simple agent node
-def simple_agent(state: SimpleState) -> SimpleState:
-    """A simple agent that responds to the last message."""
-    messages = state["messages"]
-    response = invoke_model(messages)
-    return {"messages": messages + [response], "next": "output"}
-# Define an output node
-def output(state: SimpleState):
-    """Return the final state. This marks the end of the workflow."""
-    return {"messages": state["messages"], "next": END}
-# Build the graph
-def build_simple_graph():
-    """Build a simple LangGraph workflow."""
-    # Create a new graph
-    workflow = StateGraph(SimpleState)
-    # Add nodes
-    workflow.add_node("agent", simple_agent)
-    workflow.add_node("output", output)
-    # Add edges
-    workflow.add_edge("agent", "output")
-    # Set the entry point
-    workflow.set_entry_point("agent")
-    # Compile the graph
-    return workflow.compile()
+def call_prediction_model(features: Dict[str, any]) -> Dict[str, any]:
+    """
+    Calls MCP prediction server for inference.
+    
+    Args:
+        features (Dict[str, any]): A dictionary of features for prediction.
+        
+    Returns:
+        Dict[str, any]: A dictionary containing the prediction results.
+    """
+
+    return {
+        "predictions": [None], # Placeholder for actual prediction results
+        # "confidence": [0.0], # Placeholder for actual confidence scores
+    }
+
+def get_team_stats(team: str) -> Dict[str, any]:
+    """
+    Retrieves statistics for a given team from MCP stats server.
+    
+    Args:
+        team (str): The name of the team.
+    
+    Returns:
+        Dict[str, any]: A dictionary containing the team's statistics.
+    """
+
+    return None # Placeholder for actual team statistics retrieval
+
+def get_news_sentiment(teams):
+    pass
+

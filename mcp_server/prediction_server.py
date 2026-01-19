@@ -6,7 +6,11 @@ import mlflow.sklearn
 import numpy as np
 import polars as pl
 import polars.selectors as cs
-from mcp.server.fastmcp import FastMCP, Context
+from mcp.server.fastmcp import FastMCP
+
+from src.util.logger import get_logger
+
+logger = get_logger("PredictionServer")
 
 # --- CONFIGURATION ---
 MLFLOW_TRACKING_URI = "http://localhost:8080"
@@ -57,7 +61,7 @@ async def lifespan(server: FastMCP):
 
 
 # --- SERVER INITIALIZATION ---
-mcp = FastMCP("NBA Prediction Server", lifespan=lifespan)
+mcp = FastMCP("NBA Prediction Server", lifespan=lifespan, port=8001)
 
 
 # --- TOOLS ---

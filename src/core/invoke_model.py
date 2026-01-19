@@ -13,13 +13,13 @@ if not access_token:
     print(f"Did not find HF access token in .env")
     sys.exit()
 
-def invoke_model(prompt):
+def invoke_model(messages):
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, cache_dir="./tmp/models", token=access_token)
     model = AutoModelForCausalLM.from_pretrained(MODEL_ID, cache_dir="./tmp/tokenizer", token=access_token)
-    messages = [
-        {"role": "user", "content": prompt},
-    ]
+    # messages = [
+    #     {"role": "user", "content": prompt},
+    # ]
     inputs = tokenizer.apply_chat_template(
         messages,
         add_generation_prompt=True,
