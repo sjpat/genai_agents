@@ -1,4 +1,5 @@
 import os
+import sys
 from dotenv import load_dotenv
 
 # Load environments variables from .env
@@ -23,12 +24,21 @@ CHROMA_CONFIG = {
     "chroma_host": os.getenv("CHROMA_HOST", "localhost"),
 }
 
+import sys
+
 MCP_CONFIG = {
     "servers": {
         "prediction_server": {
-            "command": None,
-            "args": [],
-            "transport": "stdio"
+            "command": sys.executable,
+            "args": ["mcp_server/prediction_server.py"],
+            "transport": "http",
+            "url": "http://localhost:8001/mcp"
+        },
+        "web_server": {
+            "command": sys.executable,
+            "args": ["mcp_server/web_server.py"],
+            "transport": "http",
+            "url": "http://localhost:8002/mcp"
         },
         "balldontlie-api": {
             "url": "https://mcp.balldontlie.io/mcp",

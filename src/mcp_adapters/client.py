@@ -17,6 +17,8 @@ class MCPClient:
 
     def __init__(self):
         self.server_url = None
+        self.transport = None
+        self.session = None
         self.available_tools: List[Dict[str, Any]] = []
         self.tools_discovered = False
         self.exit_stack = AsyncExitStack()
@@ -28,26 +30,31 @@ class MCPClient:
         try:
             servers_config = MCP_CONFIG["servers"][server]
             self.server_url = servers_config["url"]
+            self.transport = servers_config["transport"]
 
             logger.info(f"Initialzie MCP Web Client of {server} server and URL: {self.server_url}")
 
             # Discover tools
-            if servers_config["transport"] == "http":
-                async with streamablehttp_client(self.server_url) as (read, write, _):
-                    async with ClientSession(read, write) as session:
-                        await session.initialize()
+            if self.transport == "http":
+                try:
+                    async with streamablehttp_client(self.server_url) as (read, write, _):
+                        async with ClientSession(read, write) as session:
+                            await session.initialize()
 
-                        response = await session.list_tools()
-                        tools = response.tools
+                            response = await session.list_tools()
+                            tools = response.tools
 
-                        self.available_tools = [{
-                            "name": tool.name,
-                            "description": tool.description,
-                            "input_schema": tool.inputSchema
-                        } for tool in tools]
+                            self.available_tools = [{
+                                "name": tool.name,
+                                "description": tool.description,
+                                "input_schema": tool.inputSchema
+                            } for tool in tools]
 
-                        self.tools_discovered = True
-                        logger.info(f"Discovered tools: {[tool.name for tool in tools]}")
+                            self.tools_discovered = True
+                            logger.info(f"Discovered tools: {[tool.name for tool in tools]}")
+                except Exception as e:
+                    logger.error(f"Failed to connect to {self.server_url}: {e}")
+
             elif servers_config["transport"] == "stdio":
                 server_params = StdioServerParameters(
                     command=servers_config["command"],
@@ -77,23 +84,29 @@ class MCPClient:
             raise
     
     async def call_tool(self, tool_name: str, parameters: Dict[str, Any]) -> Dict[str, Any]:
-        # TODO: Handle stdio transport as well as streamable http
         try:
-            async with streamablehttp_client(self.server_url) as (read, write, _):
-                async with ClientSession(read, write) as session:
-                    await session.initialize()
+            result = None
+            if self.transport == "http":
+                async with streamablehttp_client(self.server_url) as (read, write, _):
+                    async with ClientSession(read, write) as session:
+                        await session.initialize()
+                        result = await session.call_tool(tool_name, arguments=parameters)
+            elif self.transport == "stdio":
+                if self.session:
+                    result = await self.session.call_tool(tool_name, arguments=parameters)
+                else:
+                    return {"success": False, "error": "stdio session not initialized"}
 
-                    result = await session.call_tool(tool_name, arguments=parameters)
-                    
-                    if hasattr(result, 'content') and result.content:
-                        content_text = result.content[0].text if result.content else ""
-                        try:
-                            parsed_content = json.loads(content_text)
-                            return parsed_content
-                        except json.JSONDecodeError:
-                            return ("success": True, "result": content_text)
-                    else:
-                        return {"success": True, "result": content_text}
+            if result and hasattr(result, 'content') and result.content:
+                content_text = result.content[0].text if result.content else ""
+                try:
+                    parsed_content = json.loads(content_text)
+                    return parsed_content
+                except json.JSONDecodeError:
+                    return {"success": True, "result": content_text}
+            else:
+                return {"success": True, "result": "Tool returned no content."}
+
         except Exception as e:
             logger.error(f"Tool call failed: {e}")
             return {"success": False, "error": str(e)}

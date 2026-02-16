@@ -6,3 +6,5 @@ setuptools
 nba_api
 sbrscrape
 mcp
+google-genai
+langchain-google-genai

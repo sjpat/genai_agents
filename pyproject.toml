@@ -3,22 +3,28 @@ name = "genai-agents"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11, <4.0"
 dependencies = [
     "colorama>=0.4.6",
     "connectorx>=0.4.4",
     "fastapi>=0.118.2",
+    "google-genai>=1.63.0",
     "httpx>=0.28.1",
     "langchain>=1.1.0",
+    "langchain-google-genai>=1.0.7",
     "langchain-mcp-adapters>=0.1.14",
     "langgraph>=1.0.4",
     "mcp[cli]>=1.16.0",
     "mlflow>=3.4.0",
-    "nba-api>=1.10.2",
-    "numpy>=2.3.3",
+    "nba-api==1.1.13",
+    "numpy<2.0",
     "polars>=1.33.1",
     "sbrscrape>=0.0.10",
-    "torch==2.2.2",
+    "torch>=2.2.2",
     "transformers>=4.57.3",
     "uvicorn>=0.37.0",
+    "python-multipart>=0.0.9",
+    "pyyaml>=6.0.1",
+    "aiohttp>=3.9.5",
+    "colorlog>=6.8.2",
 ]
