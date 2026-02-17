@@ -1,4 +1,7 @@
 import asyncio
+import sys
+import os
+sys.path.append(os.getcwd())
 from mcp.server.fastmcp import FastMCP
 from src.util.logger import get_logger
 

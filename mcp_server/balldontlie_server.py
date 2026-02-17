@@ -1,10 +1,12 @@
 import asyncio
+import sys
+import os
+sys.path.append(os.getcwd())
 from mcp.server.fastmcp import FastMCP
 from src.util.logger import get_logger
+import aiohttp
 
 logger = get_logger("BallDontLieServer")
-
-import aiohttp
 
 mcp = FastMCP("Ball Don't Lie Server", port=8004)
 
@@ -16,7 +18,7 @@ async def get_player_news(player_name: str) -> dict:
     logger.info(f"Getting news for '{player_name}'")
     
     # First, search for the player to get their ID
-    search_url = f"https://www.balldontlie.io/api/v1/players?search={player_name}"
+    search_url = f"https://balldontlie.io/api/v1/players?search={player_name}"
     player_id = None
     
     async with aiohttp.ClientSession() as session:

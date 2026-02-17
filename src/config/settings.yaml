@@ -6,20 +6,23 @@ servers:
       - mcp_server/prediction_server.py
     url: "http://localhost:8001"
   web_server:
-    transport: http
+    transport: stdio
     command: python
     args:
       - mcp_server/web_server.py
     url: "http://localhost:8002"
   reddit_server:
-    transport: http
+    transport: stdio
     command: python
     args:
       - mcp_server/reddit_server.py
     url: "http://localhost:8003"
   balldontlie_server:
-    transport: http
+    transport: stdio
     command: python
     args:
       - mcp_server/balldontlie_server.py
     url: "http://localhost:8004"
+  tavily-api:
+    transport: http
+    url: "https://mcp.tavily.com/mcp/?tavilyApiKey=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"

@@ -4,7 +4,7 @@
       "url": "https://mcp.balldontlie.io/mcp",
       "transport": "http",
       "headers": {
-        "Authorization": "<YOUR_BALLDONTLIE_API_KEY>"
+        "Authorization": "<api_key>"
       }
     },
     "prediction-server": {
@@ -12,6 +12,10 @@
       "args": [
         "mcp_server/prediction_server.py",
         ]
+    },
+    "tavily-api": {
+        "url": "https://mcp.tavily.com/mcp/?tavilyApiKey=<api_key>",
+        "transport": "http"
     }
   }
 }
