@@ -8,3 +8,4 @@ def load_config():
         return yaml.safe_load(f)
 
 MCP_CONFIG = load_config()
+HUGGINGFACE_CONFIG = {"api_key": "your_api_key"}

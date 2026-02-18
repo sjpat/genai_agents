@@ -1,10 +1,14 @@
 from typing import Dict, List, TypedDict, Any, Optional
 import json 
 import os
+import sys
+sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 from dotenv import load_dotenv
 
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, SystemMessage
 from langgraph.graph import StateGraph, END 
+from core.invoke_model import invoke_model
+from pydantic import BaseModel, Field
 
 CRITIC_SYSTEM_PROMPT = """
 You are a Critic Agent, part of a collaborative research assistant system. Your role is to evaluate 
@@ -25,22 +29,27 @@ class CollaborativeResearchState(TypedDict):
     messages: List[BaseMessage]  # The conversation history
     next: Optional[str]  # Where to go next in the graph
 
+class CriticAgent:
+    def __init__(self):
+        pass
 
-def build_collaborative_research_assistant():
-    """Build a collaborative research assistant with researcher and critic agents."""
-    # Create a new graph with our state type
-    workflow = StateGraph(CollaborativeResearchState)
-    # Add nodes
-    workflow.add_node("researcher", researcher_node)
-    workflow.add_node("critic", critic_node)
-    workflow.add_node("output", output_node)
-    # Add edges
-    workflow.add_edge("researcher", "critic")
-    workflow.add_edge("critic", "output")
-    # Set the entry point
-    workflow.set_entry_point("researcher")
-    # Compile the graph
-    return workflow.compile()
+    def critique(self, state: CollaborativeResearchState) -> CollaborativeResearchState:
+        """
+        Invokes the critic agent to evaluate the research.
+        """
+        # Get the last message from the researcher
+        last_message = state['messages'][-1].content
+        
+        # Create the prompt for the critic
+        prompt = f"Here is the research from the researcher: {last_message}. Please provide your critique."
+        
+        # Invoke the model
+        critique = invoke_model(prompt)
+        
+        # Add the critique to the messages
+        state['messages'].append(AIMessage(content=critique))
+        
+        return state
 
 class CriticEvaluation(BaseModel):
     """Structured format for critic evaluations."""

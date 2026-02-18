@@ -1,17 +1,22 @@
+from dotenv import load_dotenv
+import os
+
+load_dotenv(dotenv_path=os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '.env')))
 import json
+import sys
+sys.path.append(os.getcwd())
 from typing import Dict, List, Any
 from dataclasses import dataclass
 from datetime import datetime
 from pydantic import BaseModel
 from enum import Enum
 
-from mcp_adapters.client import create_mcp_client
-from util.logger import get_logger
-from transformers import pipeline
+from src.mcp_adapters.client import create_mcp_client
+from src.util.logger import get_logger
 from config import HUGGINGFACE_CONFIG
 
-from core.invoke_model import invoke_model_with_tools
-from agents.state import AgentState
+from src.core.invoke_model import invoke_model_with_tools
+from src.agents.state import AgentState
 
 logger = get_logger(__name__)
 
@@ -25,96 +30,7 @@ class ResearchAgent:
         self.tool_to_server = {}
         self.max_iterations = 5
         self.is_initialized = False
-        self.available_tools = [
-            {
-                "type": "function",
-                "function": {
-                    "name": "predict_over_under",
-                    "description": "Predict the over/under for a given NBA matchup.",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {
-                            "input_data": {
-                                "type": "array",
-                                "description": "List of dictionaries where each row contains the features of a game",
-                            }
-                        },
-                        "required": ["input_data"]
-                    }
-                }
-            },
-            {
-                "type": "function",
-                "function": {
-                    "name": "get_model_metadata",
-                    "description": "Get metadata about the currently loaded NBA model.",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {}
-                    }
-                }
-            },
-            {
-                "type": "function",
-                "function": {
-                    "name": "get_input_schema",
-                    "description": "Get the input schema for the prediction model.",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {}
-                    }
-                }
-            },
-            {
-                "type": "function",
-                "function": {
-                    "name": "get_key_features",
-                    "description": "Get the key features from the prediction model.",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {}
-                    }
-                }
-            },
-            {
-                "type": "function",
-                "function": {
-                    "name": "reddit_scraper",
-                    "description": "Scrapes a subreddit for a given query.",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {
-                            "subreddit": {
-                                "type": "string",
-                                "description": "The subreddit to scrape"
-                            },
-                            "query": {
-                                "type": "string",
-                                "description": "The query to search for"
-                            }
-                        },
-                        "required": ["subreddit", "query"]
-                    }
-                }
-            },
-            {
-                "type": "function",
-                "function": {
-                    "name": "news_api",
-                    "description": "Gets the latest news for a given query.",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {
-                            "query": {
-                                "type": "string",
-                                "description": "The query to search for"
-                            }
-                        },
-                        "required": ["query"]
-                    }
-                }
-            }
-        ]
+        self.available_tools = []
 
         logger.info("ResearchAgent initialized with available tools.")
     
@@ -126,7 +42,7 @@ class ResearchAgent:
         return agent
     
     async def _initialize_mcp_connection(self):
-        servers_to_connect = ["prediction_server", "web_server"]
+        servers_to_connect = ["prediction_server", "web_server", "tavily-api"]
         for server_name in servers_to_connect:
             try:
                 client = create_mcp_client()
@@ -134,6 +50,18 @@ class ResearchAgent:
                 self.clients[server_name] = client
                 for tool in client.available_tools:
                     self.tool_to_server[tool['name']] = server_name
+                    self.available_tools.append(
+                        {
+                            "type": "function",
+                            "function": {
+                                "name": tool['name'],
+                                "description": tool['description'],
+
+                                "parameters": tool['input_schema']
+                            }
+                        }
+                    )
+
                 logger.info(f"Successfully connected to {server_name} and discovered tools.")
             except Exception as e:
                 logger.error(f"Failed to connect with mcp client for server {server_name}: {e}")
@@ -182,3 +110,48 @@ class ResearchAgent:
             return "continue"
         else:
             return "end"
+
+async def research_node(state: AgentState) -> AgentState:
+    agent = await ResearchAgent.create()
+    return await agent.research(state)
+
+async def run_tools_node(state: AgentState) -> AgentState:
+    agent = await ResearchAgent.create()
+    return await agent.run_tools(state)
+
+if __name__ == '__main__':
+    import asyncio
+    from langgraph.graph import StateGraph, END
+    from langgraph.checkpoint.memory import MemorySaver
+    from langgraph.errors import GraphRecursionError
+
+    # Define the graph
+    graph = StateGraph(AgentState)
+    graph.add_node("research", research_node)
+    graph.add_node("run_tools", run_tools_node)
+
+    # Define the edges
+    graph.set_entry_point("research")
+    graph.add_conditional_edges(
+        "research",
+        lambda state: "run_tools" if "tool_calls" in state['messages'][-1] else END,
+        {"run_tools": "run_tools", END: END}
+    )
+    graph.add_edge("run_tools", "research")
+
+
+    # Compile the graph
+    app = graph.compile(checkpointer=MemorySaver())
+
+    # Define the inputs
+    inputs = {"messages": [{"role": "user", "content": "Will the hawks 76ers game go over 220 points?"}], "task": "Research the matchup between the Hawks and 76ers and determine if the game will go over 220 points."}
+    config = {"configurable": {"thread_id": "1"}}
+    # Run the graph
+    async def run_graph():
+        async for event in app.astream_events(inputs, config=config, version="v1"):
+            print(event)
+
+    try:
+        asyncio.run(run_graph())
+    except GraphRecursionError:
+        print("GraphRecursionError: The graph has reached the recursion limit.")

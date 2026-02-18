@@ -3,24 +3,28 @@ import os
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers.string import StrOutputParser
+from typing import List, Dict, Any
 
 _ = load_dotenv()
+
+def invoke_model_with_tools(messages: List[Dict[str, Any]], tools: List[Dict[str, Any]]):
+    """
+    Invokes the specified model with the given messages and tools.
+    """
+    google_api_key = os.getenv("GOOGLE_API_KEY")
+    if not google_api_key:
+        raise ValueError("GOOGLE_API_KEY not found in environment variables.")
+    model = ChatGoogleGenerativeAI(model="gemini-2.0-flash-lite-001", temperature=0.7, google_api_key=google_api_key)
+    return model.invoke(messages, tools=tools)
 
 def invoke_model(prompt: str):
     """
     Invokes the specified model with the given prompt.
     """
-    model_name = os.getenv("MODEL_NAME", "gemini-2.0-flash-lite-001") # Default to gemini-1.5-flash
-    
-    if "gemini" in model_name:
-        model = ChatGoogleGenerativeAI(model="gemini-2.0-flash-lite-001", temperature=0.7)
-    elif "gemma" in model_name:
-        # Assuming gemma is used through a similar interface or a different one
-        # For now, let's use the same as Gemini, but this can be changed
-        model = ChatGoogleGenerativeAI(model="gemma-7b-it", temperature=0.7) # Example, might need adjustment
-    else:
-        raise ValueError(f"Unsupported model: {model_name}")
-
+    google_api_key = os.getenv("GOOGLE_API_KEY")
+    if not google_api_key:
+        raise ValueError("GOOGLE_API_KEY not found in environment variables.")
+    model = ChatGoogleGenerativeAI(model="gemini-2.0-flash-lite-001", temperature=0.7, google_api_key=google_api_key)
     prompt_template = ChatPromptTemplate.from_messages(
         [
             ("system", "You are a helpful assistant."),
